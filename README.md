@@ -27,4 +27,5 @@ cccp check --strict
 
 ## 📄 Licença
 
-Distribuído sob [CC-BY-SA-4.0](./LICENSE). Feito com carinho travesti por [Lumen Pink](https://lumen.pink).
+Orgulhosamente produzido por uma [travesti latina](https://travesti.2lp.in/pt/) 🏳️‍⚧️ :)
+por [Lumen Pink](https://lumen.pink) • Brasil 🇧🇷 • [CC-BY-SA-4.0](LICENSE)
