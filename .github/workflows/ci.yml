@@ -1,13 +1,26 @@
-name: "CI / Checks (GitHub)"
+name: "CI / Checks & Publish (GitHub)"
 
-# Espelho de checks do .forgejo/workflows/ci.yml para o GitHub:
-# so o job de checks roda aqui; publish/deploy seguem em casa.
-# Desacoplado da infra: nenhum endereco de infra neste arquivo.
+# Checks rodam no GitHub e no espelho; publish e notify SO no
+# GitHub, e so em tag v* (gost#57: repo normativo publica so em
+# tag de release limpa). O publish monta o bundle do site, anexa
+# a release da tag e emite o descritor; o notify, fase final,
+# publica o manifesto ci_ready na release latest e avisa o
+# Gossnab uma vez por (repo, SHA), com o token OIDC efemero do
+# run (gossnab#112/#120). Endereco e audiencia do Gossnab vem de
+# variaveis do repo (gossnab#124): sem elas, o notify pula como
+# verde e um clone sem a infra roda a esteira inteira verde.
+# Quem entrega e o Kombinat, como passo derradeiro, guiado pelo
+# manifest_url de .gost/delivery.toml (GOST §10.9). O job
+# deploy-site da forja segue vivo ate a prova de ponta a ponta
+# do ticket #45. Desacoplado da infra: nenhum endereco de infra
+# neste arquivo, nenhum segredo alem do GITHUB_TOKEN automatico.
 
 on:
   push:
     branches:
       - main
+    tags:
+      - 'v*'
   pull_request:
   workflow_dispatch:
 
@@ -31,3 +44,105 @@ jobs:
             cccp check --strict
           fi
           echo "All normative technical specifications and tests passed."
+
+  # Publica o bundle do site como asset da release da tag e emite
+  # o descritor que o notify monta em manifesto. Runner padrao
+  # (tem gh e jq); nenhum segredo alem do GITHUB_TOKEN.
+  publish:
+    name: "Publish Site Bundle & Descriptor"
+    needs: [test]
+    if: success() && github.server_url == 'https://github.com' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: "Montar o bundle do site"
+        run: |
+          tar -czf site.tar.gz -C site .
+          ls -lh site.tar.gz
+
+      - name: "Publicar o bundle na release da tag"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REL="${{ github.ref_name }}"
+          gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --title "gost-profile-lilya $REL"
+          gh release upload "$REL" site.tar.gz --clobber
+          echo "REL=$REL" >> "$GITHUB_ENV"
+
+      - name: "Emitir o descritor do artefato site"
+        run: |
+          VERSION="${REL#v}"
+          DIGEST="sha256:$(sha256sum site.tar.gz | cut -d' ' -f1)"
+          mkdir -p descriptors
+          jq -n --arg type "site" --arg name "site.tar.gz" --arg version "$VERSION" \
+            --arg location "https://github.com/${{ github.repository }}/releases/download/${REL}/site.tar.gz" \
+            --arg digest "$DIGEST" \
+            '{type: $type, name: $name, version: $version, location: $location, digest: $digest}' \
+            > descriptors/site.tar.gz.json
+          cat descriptors/site.tar.gz.json
+
+      - name: "Guardar descritor pro notify"
+        uses: actions/upload-artifact@v4
+        with:
+          name: descriptor-lilya
+          path: descriptors/*.json
+          if-no-files-found: error
+
+  notify:
+    # Fase final canonica (gossnab#112): avisa o Gossnab uma unica
+    # vez por (repo, SHA), com o manifesto de artefatos.
+    # Autenticacao pelo token OIDC efemero do run (gossnab#120 —
+    # sem segredo de notify em repo nenhum) e endpoint/audiencia
+    # por variavel do repo (gossnab#124): sem as variaveis, o job
+    # e pulado como verde.
+    needs: [test, publish]
+    if: success() && vars.GOSSNAB_URL != '' && vars.GOSSNAB_AUDIENCE != ''
+    runs-on: ubuntu-latest
+    # Sem checkout neste job: o gh resolve o repo por GH_REPO
+    # (sem contexto de git ele morre com "not a git repository").
+    env:
+      GH_REPO: ${{ github.repository }}
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Baixar os descritores dos artefatos
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: descriptor-*
+          path: descriptors
+          merge-multiple: true
+      - name: Montar o manifesto
+        id: manifest
+        run: |
+          count=$(find descriptors -name '*.json' 2>/dev/null | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -gt 0 ]; then
+            jq -s '{repo: "${{ github.repository }}", sha: "${{ github.sha }}", artifacts: .}' descriptors/*.json > ci-manifest.json
+          fi
+      - name: Publicar o manifesto na release latest
+        if: steps.manifest.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "latest (CI)"
+          # Release latest sempre PUBLICADA, nunca draft e nunca
+          # pre-release: o caminho releases/latest/download/<asset>
+          # — o que o Kombinat usa pra buscar o manifesto — so
+          # resolve releases estaveis (licao da banca#131).
+          gh release edit latest --draft=false --prerelease=false
+          gh release upload latest ci-manifest.json --clobber
+      - name: Notificar o Gossnab (ci_ready)
+        if: steps.manifest.outputs.count != '0'
+        run: |
+          token=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=${{ vars.GOSSNAB_AUDIENCE }}" | jq -r .value)
+          curl -fsS -X POST "${{ vars.GOSSNAB_URL }}/api/v1/webhooks/github" \
+            -H "X-GitHub-Event: ci_ready" \
+            -H "Authorization: Bearer $token" \
+            -H "Content-Type: application/json" \
+            --data-binary @ci-manifest.json

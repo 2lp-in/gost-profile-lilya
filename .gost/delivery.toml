@@ -1,7 +1,15 @@
 # Manifesto Declarativo de Continuous Deployment (CD) — Perfil Lilya
 # Conforme convenções de presença ativa da Metanorma GOST v3.0
+#
+# Frente de site: o Kombinat entrega o site a partir do bundle do
+# manifesto ci_ready (GOST §10.9). O manifest_url é a URL padronizada
+# do manifesto publicado pela CI do GitHub (release latest): é ele
+# que liga a frente ao caminho do manifesto; sem ele, o Kombinat
+# seguiria pelo caminho antigo do registo de pacotes da Gambi.
 
 [sites]
+name = "gost-profile-lilya"
 target = "cloudflare-pages"
 domain = "lilya.2lp.in"
 dir = "site"
+manifest_url = "https://github.com/lumenpink/gost-profile-lilya/releases/latest/download/ci-manifest.json"
