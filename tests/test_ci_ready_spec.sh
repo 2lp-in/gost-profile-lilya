@@ -143,5 +143,35 @@ else
     echo "  [PASS] Mutante 4 (deploy-site removido cedo demais) capturado"
 fi
 
+# Mutante 5: notify sem a permissao id-token (OIDC efemero some, gossnab#120)
+make_mutant
+sed -i '/id-token: write/d' "$TMP_MUTANT/.github/workflows/ci.yml"
+if check_ci_ready "$TMP_MUTANT" >/dev/null 2>&1; then
+    echo "  [FAIL] Mutante 5 (sem id-token: write) nao foi capturado!"
+    exit 1
+else
+    echo "  [PASS] Mutante 5 (sem id-token: write) capturado"
+fi
+
+# Mutante 6: endereco de infra hardcoded no workflow (desacoplamento quebrado)
+make_mutant
+sed -i 's|vars.GOSSNAB_URL|https://gossnab.2lp.in|' "$TMP_MUTANT/.github/workflows/ci.yml"
+if check_ci_ready "$TMP_MUTANT" >/dev/null 2>&1; then
+    echo "  [FAIL] Mutante 6 (infra hardcoded) nao foi capturado!"
+    exit 1
+else
+    echo "  [PASS] Mutante 6 (infra hardcoded) capturado"
+fi
+
+# Mutante 7: publish sem o gatilho de tag (publicacao fora de release limpa)
+make_mutant
+sed -i "/- 'v\*'/d" "$TMP_MUTANT/.github/workflows/ci.yml"
+if check_ci_ready "$TMP_MUTANT" >/dev/null 2>&1; then
+    echo "  [FAIL] Mutante 7 (sem gatilho de tag v*) nao foi capturado!"
+    exit 1
+else
+    echo "  [PASS] Mutante 7 (sem gatilho de tag v*) capturado"
+fi
+
 echo "✔ [GREEN TEST] Todas as assercoes e mutacoes foram aprovadas."
 exit 0
