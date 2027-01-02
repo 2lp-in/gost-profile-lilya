@@ -18,6 +18,10 @@ Perfil Operacional **Lilya** (`2.5.0`) para a norma **[GOST 3.3.0](https://gost.
 3. **Rodapé Transfeminista em 2 Linhas:** `Orgulhosamente produzido por uma travesti latina 🏳️‍⚧️ :)` + `{App} v{LongVersion} • por Lumen Pink • Brasil 🇧🇷 • {Licença}`.
 4. **Distribuição e CD:** Banca (`banca.2lp.in`), retenção 5/10 no R2 e deploy via Kombinat (`compose.yaml`, `obizero`/`obione`/`obitwo`).
 
+## 🚀 Publicação do Site (`ci_ready`)
+
+Publicação só em tag `v*` (release limpa): a CI do GitHub monta o bundle `site.tar.gz`, anexa à release da tag e publica o manifesto `ci_ready` (`ci-manifest.json`, com repo, SHA e o descritor do bundle: tipo, nome, versão, localização e digest SHA-256) na release `latest`. O job final `notify` avisa o Gossnab uma única vez por (repo, SHA), com o token OIDC efêmero do run; endereço e audiência vêm de variáveis do repo — sem elas, o job pula como verde. O Gossnab valida e despacha; quem entrega é o Kombinat, como passo derradeiro, guiado pelo `manifest_url` declarado na frente `[sites]` de `.gost/delivery.toml` (GOST §10.9). O job `deploy-site` da forja só sai depois da prova de ponta a ponta registada no ticket #45.
+
 ## 🚀 Verificação de Conformidade
 
 ```bash

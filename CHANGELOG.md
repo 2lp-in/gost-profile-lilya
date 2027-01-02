@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Features
+- **site:** publicação do site pelo modelo `ci_ready` — `.gost/delivery.toml` declara o `manifest_url` e o workflow do GitHub ganha publish em tag `v*` (bundle + descritor na release da tag) e o job `notify` canônico pro Gossnab com OIDC efêmero (closes #45)
+
 ## [2.5.1] - 2027-01-02
 
 ### Bug Fixes
