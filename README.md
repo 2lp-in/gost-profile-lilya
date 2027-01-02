@@ -9,7 +9,7 @@ Perfil Operacional **Lilya** (`2.5.0`) para a norma **[GOST 3.3.0](https://gost.
 - **Especificação (`2.5.0`):** [`lilya.2lp.in/2.4.0/RULES.md`](https://lilya.2lp.in/2.5.0/RULES.md) · [`profile.md`](./profile.md)
 - **Regras (`2.5.0`):** [`lilya.2lp.in/2.4.0/RULES.toml`](https://lilya.2lp.in/2.5.0/RULES.toml) · [`rules.toml`](./rules.toml)
 - **Catálogo de Versões:** [`lilya.2lp.in/versions.json`](https://lilya.2lp.in/versions.json)
-- **Forja Canônica:** [Forgejo em Gambi](https://gambi.2lp.in/lumen/gost-profile-lilya) · [Espelho Codeberg](https://codeberg.org/lumenpink/gost-profile-lilya)
+- **Forja Canônica:** [Forgejo em Gambi](https://gambi.2lp.in/2lp-in/gost-profile-lilya) · [Espelho Codeberg](https://codeberg.org/2lp-in/gost-profile-lilya)
 
 ## 🎯 Especializações e Uso
 

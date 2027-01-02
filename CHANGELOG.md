@@ -5,6 +5,141 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.1] - 2027-01-02
+
+### Bug Fixes
+- **spec:** pin de VERSION aceita o selo ou o carimbo -dev legitimo do cccp (ref #54 - ph5)
+
+### Documentation
+- alinhar assinatura do README a forma canonica (closes #46 - ph9)
+- alinhar assinatura do README a forma canonica de duas linhas sem versao conforme correcao do comentario 24939 (ref #46 - ph3)
+
+### Testing
+- **spec:** vermelho: contrato do pin de VERSION em dois estados (ref #54 - ph4)
+
+### Maintenance
+- **org:** atualizar referencia de kontur para 2lp-in/kontur (ref #55 - ph3)
+- **org:** atualizar referencia de lunokhod para 2lp-in/lunokhod (closes #53 - ph9)' (#59) from chore/53-atualizar-referencia-de-lunokhod-para-2lp-in-lunokhod-po into main
+- atualizar referencia de lunokhod para 2lp-in/lunokhod (closes #53 - ph9)
+- **org:** atualizar referencia de lunokhod para 2lp-in/lunokhod (ref #53 - ph3)
+- **org:** atualizar referencias para 2lp-in/gost-profile-lilya (closes #52 - ph9)' (#58) from chore/52-atualizar-referencias-para-2lp-in-gost-profile-lilya-po into main
+- atualizar referencias para 2lp-in/gost-profile-lilya (closes #52 - ph9)
+- **org:** atualizar referencias para 2lp-in/gost-profile-lilya (ref #52 - ph3)
+- **org:** atualizar referencia de cccp para 2lp-in/cccp (closes #51 - ph9)' (#57) from chore/51-atualizar-referencia-de-cccp-para-2lp-in-cccp-po into main
+- atualizar referencia de cccp para 2lp-in/cccp (closes #51 - ph9)
+- **org:** atualizar referencia de cccp para 2lp-in/cccp (ref #51 - ph3)
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)' (#56) from ci/54-investigar-e-corrigir-o-run-vermelho-52203865706-run-normative-spec-audits-tests into main
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)
+- **spec:** contrato do pin de VERSION em dois estados (selo ou carimbo -dev) (ref #54 - ph3)
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (closes #38)' (#47) from chore/38-recompilar-gost-rules-toml-com-as-severidades-da-raiz-17 into main
+- alinhar assinatura do README à forma canônica (LILYA-002) (closes #46)' (#48) from docs/46-alinhar-assinatura-do-readme-a-forma-canonica-lilya-002 into main
+- recompilar .gost/rules.toml com as severidades da raiz (closes #38 - ph9)
+- remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #40)' (#44) from chore/40-remontar-gost-cascata-2-5-0 into main
+- remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #40) (ref #40)
+- declarar .gost/profile.toml pinando Lilya 2.5.0 (remontagem apos a publicacao dos sites) (ref #40)
+
+## [2.5.1] - 2027-01-02
+
+### Bug Fixes
+- **spec:** pin de VERSION aceita o selo ou o carimbo -dev legitimo do cccp (ref #54 - ph5)
+
+### Documentation
+- alinhar assinatura do README a forma canonica (closes #46 - ph9)
+- alinhar assinatura do README a forma canonica de duas linhas sem versao conforme correcao do comentario 24939 (ref #46 - ph3)
+
+### Testing
+- **spec:** vermelho: contrato do pin de VERSION em dois estados (ref #54 - ph4)
+
+### Maintenance
+- **org:** atualizar referencia de lunokhod para 2lp-in/lunokhod (ref #53 - ph3)
+- **org:** atualizar referencias para 2lp-in/gost-profile-lilya (closes #52 - ph9)' (#58) from chore/52-atualizar-referencias-para-2lp-in-gost-profile-lilya-po into main
+- atualizar referencias para 2lp-in/gost-profile-lilya (closes #52 - ph9)
+- **org:** atualizar referencias para 2lp-in/gost-profile-lilya (ref #52 - ph3)
+- **org:** atualizar referencia de cccp para 2lp-in/cccp (closes #51 - ph9)' (#57) from chore/51-atualizar-referencia-de-cccp-para-2lp-in-cccp-po into main
+- atualizar referencia de cccp para 2lp-in/cccp (closes #51 - ph9)
+- **org:** atualizar referencia de cccp para 2lp-in/cccp (ref #51 - ph3)
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)' (#56) from ci/54-investigar-e-corrigir-o-run-vermelho-52203865706-run-normative-spec-audits-tests into main
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)
+- **spec:** contrato do pin de VERSION em dois estados (selo ou carimbo -dev) (ref #54 - ph3)
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (closes #38)' (#47) from chore/38-recompilar-gost-rules-toml-com-as-severidades-da-raiz-17 into main
+- alinhar assinatura do README à forma canônica (LILYA-002) (closes #46)' (#48) from docs/46-alinhar-assinatura-do-readme-a-forma-canonica-lilya-002 into main
+- recompilar .gost/rules.toml com as severidades da raiz (closes #38 - ph9)
+- remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #40)' (#44) from chore/40-remontar-gost-cascata-2-5-0 into main
+- remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #40) (ref #40)
+- declarar .gost/profile.toml pinando Lilya 2.5.0 (remontagem apos a publicacao dos sites) (ref #40)
+
+## [2.5.1] - 2027-01-02
+
+### Bug Fixes
+- **spec:** pin de VERSION aceita o selo ou o carimbo -dev legitimo do cccp (ref #54 - ph5)
+
+### Documentation
+- alinhar assinatura do README a forma canonica (closes #46 - ph9)
+- alinhar assinatura do README a forma canonica de duas linhas sem versao conforme correcao do comentario 24939 (ref #46 - ph3)
+
+### Testing
+- **spec:** vermelho: contrato do pin de VERSION em dois estados (ref #54 - ph4)
+
+### Maintenance
+- **org:** atualizar referencias para 2lp-in/gost-profile-lilya (ref #52 - ph3)
+- **org:** atualizar referencia de cccp para 2lp-in/cccp (closes #51 - ph9)' (#57) from chore/51-atualizar-referencia-de-cccp-para-2lp-in-cccp-po into main
+- atualizar referencia de cccp para 2lp-in/cccp (closes #51 - ph9)
+- **org:** atualizar referencia de cccp para 2lp-in/cccp (ref #51 - ph3)
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)' (#56) from ci/54-investigar-e-corrigir-o-run-vermelho-52203865706-run-normative-spec-audits-tests into main
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)
+- **spec:** contrato do pin de VERSION em dois estados (selo ou carimbo -dev) (ref #54 - ph3)
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (closes #38)' (#47) from chore/38-recompilar-gost-rules-toml-com-as-severidades-da-raiz-17 into main
+- alinhar assinatura do README à forma canônica (LILYA-002) (closes #46)' (#48) from docs/46-alinhar-assinatura-do-readme-a-forma-canonica-lilya-002 into main
+- recompilar .gost/rules.toml com as severidades da raiz (closes #38 - ph9)
+- remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #40)' (#44) from chore/40-remontar-gost-cascata-2-5-0 into main
+- remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #40) (ref #40)
+- declarar .gost/profile.toml pinando Lilya 2.5.0 (remontagem apos a publicacao dos sites) (ref #40)
+
+## [2.5.1] - 2027-01-02
+
+### Bug Fixes
+- **spec:** pin de VERSION aceita o selo ou o carimbo -dev legitimo do cccp (ref #54 - ph5)
+
+### Documentation
+- alinhar assinatura do README a forma canonica (closes #46 - ph9)
+- alinhar assinatura do README a forma canonica de duas linhas sem versao conforme correcao do comentario 24939 (ref #46 - ph3)
+
+### Testing
+- **spec:** vermelho: contrato do pin de VERSION em dois estados (ref #54 - ph4)
+
+### Maintenance
+- **org:** atualizar referencia de cccp para 2lp-in/cccp (ref #51 - ph3)
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)' (#56) from ci/54-investigar-e-corrigir-o-run-vermelho-52203865706-run-normative-spec-audits-tests into main
+- corrigir o pin de VERSION que derrubava o run 52203865706 (closes #54 - ph9)
+- **spec:** contrato do pin de VERSION em dois estados (selo ou carimbo -dev) (ref #54 - ph3)
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (closes #38)' (#47) from chore/38-recompilar-gost-rules-toml-com-as-severidades-da-raiz-17 into main
+- alinhar assinatura do README à forma canônica (LILYA-002) (closes #46)' (#48) from docs/46-alinhar-assinatura-do-readme-a-forma-canonica-lilya-002 into main
+- recompilar .gost/rules.toml com as severidades da raiz (closes #38 - ph9)
+- remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #40)' (#44) from chore/40-remontar-gost-cascata-2-5-0 into main
+- remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #40) (ref #40)
+- declarar .gost/profile.toml pinando Lilya 2.5.0 (remontagem apos a publicacao dos sites) (ref #40)
+
+## [2.5.1] - 2027-01-02
+
+### Bug Fixes
+- **spec:** pin de VERSION aceita o selo ou o carimbo -dev legitimo do cccp (ref #54 - ph5)
+
+### Documentation
+- alinhar assinatura do README a forma canonica (closes #46 - ph9)
+- alinhar assinatura do README a forma canonica de duas linhas sem versao conforme correcao do comentario 24939 (ref #46 - ph3)
+
+### Testing
+- **spec:** vermelho: contrato do pin de VERSION em dois estados (ref #54 - ph4)
+
+### Maintenance
+- **spec:** contrato do pin de VERSION em dois estados (selo ou carimbo -dev) (ref #54 - ph3)
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (closes #38)' (#47) from chore/38-recompilar-gost-rules-toml-com-as-severidades-da-raiz-17 into main
+- alinhar assinatura do README à forma canônica (LILYA-002) (closes #46)' (#48) from docs/46-alinhar-assinatura-do-readme-a-forma-canonica-lilya-002 into main
+- recompilar .gost/rules.toml com as severidades da raiz (closes #38 - ph9)
+- remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #40)' (#44) from chore/40-remontar-gost-cascata-2-5-0 into main
+- remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #40) (ref #40)
+- declarar .gost/profile.toml pinando Lilya 2.5.0 (remontagem apos a publicacao dos sites) (ref #40)
+
 ## [Unreleased]
 
 ### Documentation
