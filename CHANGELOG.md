@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.1] - 2027-01-02
+
+### Bug Fixes
+- **spec:** pin de VERSION aceita o selo ou o carimbo -dev legitimo do cccp (ref #54 - ph5)
+
+### Documentation
+- alinhar assinatura do README a forma canonica (closes #46 - ph9)
+- alinhar assinatura do README a forma canonica de duas linhas sem versao conforme correcao do comentario 24939 (ref #46 - ph3)
+
+### Testing
+- **spec:** vermelho: contrato do pin de VERSION em dois estados (ref #54 - ph4)
+
+### Maintenance
+- **spec:** contrato do pin de VERSION em dois estados (selo ou carimbo -dev) (ref #54 - ph3)
+- **catalog:** recompilar .gost/rules.toml com as severidades da raiz (closes #38)' (#47) from chore/38-recompilar-gost-rules-toml-com-as-severidades-da-raiz-17 into main
+- alinhar assinatura do README à forma canônica (LILYA-002) (closes #46)' (#48) from docs/46-alinhar-assinatura-do-readme-a-forma-canonica-lilya-002 into main
+- recompilar .gost/rules.toml com as severidades da raiz (closes #38 - ph9)
+- remontar .gost/ na cascata 3.3.0/1.3.0/2.5.0/2.5.0 (ref #40)' (#44) from chore/40-remontar-gost-cascata-2-5-0 into main
+- remontar .gost/ na cadeia 3.3.0/1.3.0/2.5.0/2.5.0 via cccp profile assemble (ref #40) (ref #40)
+- declarar .gost/profile.toml pinando Lilya 2.5.0 (remontagem apos a publicacao dos sites) (ref #40)
+
 ## [Unreleased]
 
 ### Documentation
