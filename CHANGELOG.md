@@ -144,6 +144,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 - **docs:** assinatura de fecho do README alinhada à forma canônica de duas linhas sem versão, conforme a correção da Lumen no comentário 24939 (closes #46)
+- **docs(og):** card social atualizado pro modelo novo da Banca — `site/assets/og_preview.png` byte a byte o banner da Banca (1200×630, só nome + tagline, sem badges nem URLs) e gerador refeito pro modelo (closes #39)
 
 ## [2.5.0] - 2026-12-21
 
