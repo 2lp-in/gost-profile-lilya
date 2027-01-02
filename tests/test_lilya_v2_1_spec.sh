@@ -122,10 +122,28 @@ fi
 #        for o sucessor imediato (patch+1 ou minor+1) do selo vigente e o formato
 #        for o do carimbo do cccp. Versao limpa diferente do selo, prefixo "v" e
 #        qualquer outro formato seguem FAIL.
-if [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE" | tr -d '[:space:]')" = "2.5.0" ]; then
-    echo "  [PASS] VERSION fixado em 2.5.0"
+VERSION_PIN_OK=0
+if [ -f "$VERSION_FILE" ] && [ -f "$REPO_DIR/site/versions.json" ]; then VERSION_PIN_OK=$(python3 - "$VERSION_FILE" "$REPO_DIR/site/versions.json" <<'PYEOF'
+import json, re, sys
+v = open(sys.argv[1]).read().strip()
+sealed = json.load(open(sys.argv[2]))["latest"]
+ok = 0
+if v == sealed:
+    ok = 1
+else:
+    m = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)-dev\.(\d+)\+(\d{8})\.([0-9a-f]+)", v)
+    if m:
+        base = tuple(int(m.group(i)) for i in (1, 2, 3))
+        sx, sy, sz = (int(p) for p in sealed.split("."))
+        if base in ((sx, sy, sz + 1), (sx, sy + 1, 0)):
+            ok = 1
+print(ok)
+PYEOF
+); fi
+if [ "$VERSION_PIN_OK" = "1" ]; then
+    echo "  [PASS] VERSION no selo vigente ou em carimbo -dev do cccp sobre a linha do selo"
 else
-    echo "  [FAIL] VERSION nao e 2.5.0"
+    echo "  [FAIL] VERSION fora do selo e do carimbo -dev legitimo"
     FAILED=1
 fi
 
