@@ -1,124 +1,76 @@
 #!/usr/bin/env python3
 """
-Gera o banner de compartilhamento Open Graph / Twitter Card (1200x630 pixels)
-para o perfil GOST Lilya com Safe Zone 4:3 no miolo centralizado (blindado contra
-recortes do WhatsApp e redes móveis), tipografia nítida e estética transfeminista hacker.
+Gera o card social (Open Graph) do perfil Lilya no modelo novo da Banca
+(GOST §9.3, lumen/banca `docs/dev/modelo-de-banner.md`, ticket #39):
+
+- 1200x630 px, fundo temático do projeto (flor lilás sobre roxo profundo);
+- só nome + tagline curta impressos: "lilya — o perfil operacional da norma";
+- sem badges de linguagem/licença/categoria, sem URLs impressas, sem
+  rodapé com meta/licença/autoria, sem dados que envelhecem (versões).
+
+O ficheiro canónico em `site/assets/og_preview.png` é byte a byte o banner
+da Banca (`https://banca.2lp.in/assets/banners/lilya-banner.png`,
+sha256 12f24e8608cfbabc378bead63a4741b0c9da446084a8d7c4e46dbc94f10a7552).
+Este gerador reproduz a mesma cena/modelo localmente, para regeneração
+sem rede; o gerador antigo (grade universal, badge, URL e rodapé
+impressos) foi aposentado por violar o modelo, como na Banca.
 """
 
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
+
+WIDTH, HEIGHT = 1200, 630
+NAME = "lilya"
+TAGLINE = "— o perfil operacional da norma"
+
+
+def _font(bold, size):
+    candidates = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold
+        else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold
+        else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    path = next((f for f in candidates if os.path.exists(f)), None)
+    return ImageFont.truetype(path, size) if path else ImageFont.load_default()
+
 
 def create_og_image(output_path="site/assets/og_preview.png"):
-    width, height = 1200, 630
-
-    # 1. Base com fundo profundo Dark Mode
-    base = Image.new("RGBA", (width, height), (13, 17, 23, 255))
+    # Fundo temático: gradiente vertical roxo profundo.
+    base = Image.new("RGB", (WIDTH, HEIGHT), (43, 27, 74))
     draw = ImageDraw.Draw(base)
+    for y in range(HEIGHT):
+        t = y / HEIGHT
+        draw.line([(0, y), (WIDTH, y)], fill=(
+            int(35 + 25 * t), int(20 + 18 * t), int(64 + 30 * t)))
 
-    # Grade cibernética sutil
-    grid_spacing = 32
-    grid_color = (30, 41, 59, 90)
-    for x in range(0, width, grid_spacing):
-        draw.line([(x, 0), (x, height)], fill=grid_color, width=1)
-    for y in range(0, height, grid_spacing):
-        draw.line([(0, y), (width, y)], fill=grid_color, width=1)
+    # Cena temática: flor lilás (pétalas, miolo amarelo, caule verde),
+    # dentro da zona segura central.
+    cx, cy, r = WIDTH // 2, 190, 52
+    petal = (206, 171, 246)
+    for dx, dy in [(0, -62), (58, -30), (58, 34), (0, 66), (-58, 34), (-58, -30)]:
+        draw.ellipse([cx + dx - 62, cy + dy - 40, cx + dx + 62, cy + dy + 40],
+                     fill=petal)
+    draw.rectangle([cx - 4, cy + 20, cx + 4, cy + 128], fill=(110, 199, 140))
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(253, 203, 110))
 
-    # 2. Luz difusa central (Glows magenta transfeminista #ff79c6 e ciano #58a6ff)
-    glow_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    glow_draw = ImageDraw.Draw(glow_layer)
-    glow_draw.ellipse([340, 70, 860, 510], fill=(255, 121, 198, 45))
-    glow_draw.ellipse([270, 110, 930, 540], fill=(88, 166, 255, 30))
-    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(80))
-    base = Image.alpha_composite(base, glow_layer)
+    # Só nome + tagline curta (modelo da Banca).
+    f_name = _font(True, 118)
+    f_tag = _font(False, 40)
+    box = draw.textbbox((0, 0), NAME, font=f_name)
+    x = (WIDTH - (box[2] - box[0])) // 2
+    draw.text((x + 5, 363), NAME, font=f_name, fill=(178, 148, 230))
+    draw.text((x, 358), NAME, font=f_name, fill=(255, 255, 255))
+    box = draw.textbbox((0, 0), TAGLINE, font=f_tag)
+    draw.text(((WIDTH - (box[2] - box[0])) // 2, 508), TAGLINE,
+              font=f_tag, fill=(240, 235, 250))
 
-    # 3. Fontes
-    font_bold_candidates = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-    ]
-    font_reg_candidates = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-    ]
-
-    font_bold_path = next((f for f in font_bold_candidates if os.path.exists(f)), None)
-    font_reg_path = next((f for f in font_reg_candidates if os.path.exists(f)), None)
-
-    f_badge = ImageFont.truetype(font_bold_path, 16) if font_bold_path else ImageFont.load_default()
-    f_brand = ImageFont.truetype(font_bold_path, 72) if font_bold_path else ImageFont.load_default()
-    f_title1 = ImageFont.truetype(font_bold_path, 34) if font_bold_path else ImageFont.load_default()
-    f_title2 = ImageFont.truetype(font_bold_path, 25) if font_bold_path else ImageFont.load_default()
-    f_url = ImageFont.truetype(font_bold_path, 22) if font_bold_path else ImageFont.load_default()
-    f_author = ImageFont.truetype(font_reg_path, 19) if font_reg_path else ImageFont.load_default()
-
-    tdraw = ImageDraw.Draw(base)
-
-    # 4. Badge superior centralizado (<= 35 chars)
-    b_text = " GOST // PERFIL LILYA // EXTENDS KOLLONTAI "
-    b_box = tdraw.textbbox((0, 0), b_text, font=f_badge)
-    bw = b_box[2] - b_box[0]
-    bx = (width - bw) // 2
-    by = 54
-    tdraw.rectangle([bx - 14, by - 6, bx + bw + 14, by + 26], fill=(22, 27, 34, 230), outline=(255, 121, 198, 220), width=1)
-    tdraw.text((bx, by), b_text, font=f_badge, fill=(255, 121, 198, 255))
-
-    # 5. Título Principal da Marca / Perfil
-    brand_text = "gost-profile-lilya"
-    br_box = tdraw.textbbox((0, 0), brand_text, font=f_brand)
-    brand_w = br_box[2] - br_box[0]
-    brand_x = (width - brand_w) // 2
-    brand_y = 125
-    tdraw.text((brand_x, brand_y), brand_text, font=f_brand, fill=(255, 255, 255, 255))
-
-    # Linha de destaque sob a marca
-    accent_line_w = 420
-    accent_line_x = (width - accent_line_w) // 2
-    accent_line_y = brand_y + 88
-    tdraw.line([(accent_line_x, accent_line_y), (accent_line_x + accent_line_w, accent_line_y)], fill=(255, 121, 198, 220), width=3)
-
-    # 6. Títulos de alto impacto no Miolo Central (Safe Zone 4:3: 720-840px útil)
-    t1_text = "Perfil de Implementação Lilya"
-    t1_box = tdraw.textbbox((0, 0), t1_text, font=f_title1)
-    t1_x = (width - (t1_box[2] - t1_box[0])) // 2
-    t1_y = 265
-    tdraw.text((t1_x, t1_y), t1_text, font=f_title1, fill=(240, 246, 252, 250))
-
-    t2_text = "Norma GOST 2.0.0 • Estilo • Rodapé • Dark Mode • KokoroSim OG"
-    t2_box = tdraw.textbbox((0, 0), t2_text, font=f_title2)
-    t2_x = (width - (t2_box[2] - t2_box[0])) // 2
-    t2_y = 330
-    tdraw.text((t2_x, t2_y), t2_text, font=f_title2, fill=(88, 166, 255, 250))
-
-    sub_extra = "Afirmação transfeminista, autonomia digital e rigor técnico"
-    se_box = tdraw.textbbox((0, 0), sub_extra, font=f_author)
-    se_x = (width - (se_box[2] - se_box[0])) // 2
-    se_y = 380
-    tdraw.text((se_x, se_y), sub_extra, font=f_author, fill=(139, 148, 158, 240))
-
-    # 7. Rodapé no miolo (largura de 760px, bottom padding de 85px)
-    foot_y = height - 85
-    f_bar_w = 760
-    f_bar_x = (width - f_bar_w) // 2
-    tdraw.line([(f_bar_x, foot_y - 18), (f_bar_x + f_bar_w, foot_y - 18)], fill=(48, 54, 61, 200), width=1)
-
-    # Ponto neon de status
-    tdraw.ellipse([f_bar_x, foot_y + 4, f_bar_x + 14, foot_y + 18], fill=(255, 121, 198, 255))
-    tdraw.text((f_bar_x + 24, foot_y), "lilya.2lp.in", font=f_url, fill=(88, 166, 255, 255))
-
-    auth_text = "Lumen Pink // Brasil // CC-BY-SA-4.0"
-    abox = tdraw.textbbox((0, 0), auth_text, font=f_author)
-    tdraw.text((f_bar_x + f_bar_w - (abox[2] - abox[0]), foot_y + 2), auth_text, font=f_author, fill=(139, 148, 158, 230))
-
-    # Borda decorativa superior e inferior
-    tdraw.line([(0, 0), (width, 0)], fill=(255, 121, 198, 255), width=3)
-    tdraw.line([(0, height - 1), (width, height - 1)], fill=(88, 166, 255, 200), width=2)
-
-    # 8. Salvar imagem otimizada em PNG
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    base = base.convert("RGB")
     base.save(output_path, format="PNG", optimize=True)
-    file_size_kb = os.path.getsize(output_path) / 1024
-    print(f"✅ Banner OG Lilya centrado com Safe Zone 4:3 gerado: {output_path} ({width}x{height}, {file_size_kb:.1f} KB)")
+    size_kb = os.path.getsize(output_path) / 1024
+    print(f"Card OG Lilya (modelo Banca) gerado: {output_path} "
+          f"({WIDTH}x{HEIGHT}, {size_kb:.1f} KB)")
+
 
 if __name__ == "__main__":
     create_og_image()
