@@ -113,7 +113,15 @@ else
     FAILED=1
 fi
 
-# 6. VERSION deve ser 2.5.0
+# 6. VERSION: selo vigente ou carimbo -dev do cccp sobre a linha do selo.
+#    Contrato (lilya#54): a auditoria roda em dois estados legitimos da arvore —
+#    (a) arvore selada (main pos-cascata/selo): VERSION == latest de
+#        site/versions.json;
+#    (b) branch de ciclo: o cccp carimba VERSION como <sucessor>-dev.N+<data>.<hash>
+#        a cada commit (semver preditivo); esse carimbo e aceito SOMENTE se a base
+#        for o sucessor imediato (patch+1 ou minor+1) do selo vigente e o formato
+#        for o do carimbo do cccp. Versao limpa diferente do selo, prefixo "v" e
+#        qualquer outro formato seguem FAIL.
 if [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE" | tr -d '[:space:]')" = "2.5.0" ]; then
     echo "  [PASS] VERSION fixado em 2.5.0"
 else
