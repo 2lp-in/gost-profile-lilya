@@ -30,7 +30,7 @@ Em estrito alinhamento com a separação em camadas estabelecida pelo **GOST** (
 | **Autoridade de Forja e Abastecimento** | Tickets remotos, Triagem assistida (IA), Scaffolding e Catálogo Multi-repo | **`gossnab`** | `https://git.2lp.in/lumen/gossnab` (`gossnab.2lp.in/api/v1`) |
 | **Motor de Avaliação Normativa** | Auditoria de regras `rules.toml`, Laudos JSON/Texto e Avaliação sintática | **`lunokhod`** (`lk`) | `https://git.2lp.in/2lp-in/lunokhod` (`lunokhod.2lp.in`) |
 | **Agente de Entrega e Orquestração Contínua (CD)** | Despacho de artefatos, Purga de staging, Deploy de stacks e Cascata | **`kombinat`** | `https://git.2lp.in/lumen/kombinat` (`kombinat.2lp.in`) |
-| **Controlador de Fronteira e Sincronia** | Quarentena de PRs, Sincronia de espelhos e Ingestão de webhooks | **`kontur`** (`kt`) | `https://git.2lp.in/lumen/kontur` (`kontur.2lp.in`) |
+| **Controlador de Fronteira e Sincronia** | Controlador de sincronia de tickets e espelhamento de fronteira | **`kontur`** (`kt`) | `https://git.2lp.in/2lp-in/kontur` (`kontur.2lp.in`) |
 
 ### 1.1 Tabela Operacional de Comandos Concretos
 A rotina de desenvolvimento na Fábrica Tulipa opera através das seguintes chamadas homologadas:
